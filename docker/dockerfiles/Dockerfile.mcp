@@ -1,0 +1,70 @@
+# Dockerfile for MCP Server
+FROM python:3.14-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    curl \
+    libcurl4-openssl-dev \
+    libffi-dev \
+    libssl-dev \
+    python3-dev \
+    sqlite3 \
+    libsqlite3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy dependency files first for better caching
+COPY pyproject.toml uv.lock README.md ./
+COPY setup.py* .
+
+# Upgrade pip and install Python dependencies
+RUN pip install --upgrade pip setuptools wheel uv && \
+    uv sync --locked --no-install-project
+ENV PATH="/app/.venv/bin:$PATH"
+
+# Copy application code
+COPY mcp_server/ ./mcp_server/
+COPY mcp_server_cli.py .
+COPY plugins.yaml .
+
+# Install the package
+RUN uv sync --locked
+
+# Prefetch every registry grammar (tree-sitter-language-pack 1.20 downloads on
+# first use) and export the parser libraries to a shared read-only directory, so
+# containers never download at runtime and any user can load them
+# (Consiliency/Code-Index-MCP#115).
+RUN python -m mcp_server.cli.grammar_commands prefetch --cache-dir /tmp/ts-grammar-cache \
+        --export-libs /opt/tree-sitter-language-pack/libs && \
+    rm -rf /tmp/ts-grammar-cache
+ENV TREE_SITTER_LANGUAGE_PACK_LIBS_DIR=/opt/tree-sitter-language-pack/libs
+
+# Create necessary directories
+RUN mkdir -p /app/data /app/logs /app/.mcp-index
+
+# Copy existing database if available
+COPY code_index.db* /app/
+COPY .mcp-index/* /app/.mcp-index/ 2>/dev/null || true
+
+# Set environment variables
+ENV PYTHONPATH=/app
+ENV MCP_WORKSPACE_ROOT=/app
+ENV DATABASE_URL=sqlite:///./code_index.db
+
+# Create a non-root user for security
+RUN useradd -m -s /bin/bash mcp && \
+    chown -R mcp:mcp /app
+
+# Switch to non-root user
+USER mcp
+
+# Health check for MCP server
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD python -c "import sys; sys.path.append('/app'); from mcp_server_cli import server; sys.exit(0 if server else 1)"
+
+# Run the MCP server
+CMD ["python", "mcp_server_cli.py"]

@@ -1,0 +1,30 @@
+{
+  "_comment": "Copy to .mcp.json and adjust paths. Secrets come from 1Password via `op run --env-file=.mcp.env`; see .mcp.env.example for the secret-reference format. Requires OP_SERVICE_ACCOUNT_TOKEN in the shell env.",
+  "mcpServers": {
+    "code-index-mcp": {
+      "command": "op",
+      "args": [
+        "run",
+        "--no-masking",
+        "--env-file=/path/to/Code-Index-MCP/.mcp.env",
+        "--",
+        "/path/to/Code-Index-MCP/.venv/bin/python3",
+        "-m",
+        "mcp_server.cli",
+        "stdio"
+      ],
+      "cwd": "/path/to/Code-Index-MCP",
+      "env": {
+        "PYTHONPATH": "/path/to/Code-Index-MCP",
+        "MCP_WORKSPACE_ROOT": "/path/to/Code-Index-MCP",
+        "MCP_INDEX_STORAGE_PATH": "/path/to/Code-Index-MCP/.indexes",
+        "MCP_ENABLE_MULTI_REPO": "true",
+        "MCP_ENABLE_MULTI_PATH": "true",
+        "SEMANTIC_SEARCH_ENABLED": "true",
+        "MCP_LOG_PATH": "~/.mcp/logs",
+        "MCP_TEMP_PATH": "/tmp",
+        "MCP_DATA_PATH": "/path/to/Code-Index-MCP/data"
+      }
+    }
+  }
+}

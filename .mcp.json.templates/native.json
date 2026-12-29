@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "code-index-native": {
+      "command": "mcp-index",
+      "args": ["stdio"],
+      "cwd": "${workspace}",
+      "env": {
+        "PYTHONPATH": "${workspace}",
+        "SEMANTIC_SEARCH_ENABLED": "${SEMANTIC_SEARCH_ENABLED:-false}",
+        "MCP_WORKSPACE_ROOT": "${workspace}",
+        "MCP_LOG_LEVEL": "${MCP_LOG_LEVEL:-INFO}",
+        "DATABASE_URL": "sqlite:///./code_index.db"
+      }
+    }
+  }
+}

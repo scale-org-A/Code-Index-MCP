@@ -1,0 +1,1100 @@
+{
+  "plans": [
+    {
+      "acceptance_criteria_count": 9,
+      "created_at": "2026-07-10T05:58:00Z",
+      "file": "plans/phase-plan-v10-AUTHBOUND.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260710T055800Z-authbound-plan.md",
+      "if_gates_produced": [
+        "IF-0-AUTHBOUND-1",
+        "IF-0-AUTHBOUND-2"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2",
+        "SL-3",
+        "SL-4"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "AUTHBOUND",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v10.md",
+        "slug": "phase-plans-v10",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v10-AUTHBOUND",
+      "status": "committed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-10T05:58:00Z"
+    },
+    {
+      "acceptance_criteria_count": 6,
+      "created_at": "2026-07-10T10:28:51Z",
+      "file": "plans/phase-plan-v10-HARDVERIFY.md",
+      "handoff_ref": null,
+      "if_gates_produced": [
+        "IF-0-HARDVERIFY-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2"
+      ],
+      "lifecycle": [
+        {
+          "at": "2026-07-10T10:28:51Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "run_id": "interactive-20260710-hardverify"
+          },
+          "transition": "executing"
+        },
+        {
+          "at": "2026-07-10T11:00:35Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "closeout_commit": "20d086def1fcf97b8c720d0080bb52109cec8ec1",
+            "doc_delta_decision": "no_doc_delta",
+            "if_gates_produced": [
+              "IF-0-HARDVERIFY-1"
+            ],
+            "run_id": "interactive-20260710-hardverify",
+            "verification_status": "passed"
+          },
+          "transition": "completed"
+        }
+      ],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "HARDVERIFY",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v10.md",
+        "slug": "phase-plans-v10",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v10-HARDVERIFY",
+      "status": "completed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-10T11:00:35Z"
+    },
+    {
+      "acceptance_criteria_count": 5,
+      "created_at": "2026-07-10T09:52:06Z",
+      "file": "plans/phase-plan-v10-RELEASESAFE.md",
+      "handoff_ref": null,
+      "if_gates_produced": [
+        "IF-0-RELEASESAFE-1",
+        "IF-0-RELEASESAFE-2"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2",
+        "SL-3",
+        "SL-4"
+      ],
+      "lifecycle": [
+        {
+          "at": "2026-07-10T09:52:06Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "run_id": "interactive-20260710-releasesafe"
+          },
+          "transition": "executing"
+        },
+        {
+          "at": "2026-07-10T10:22:29Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "closeout_commit": "b20a6056bb18f25e212f76ae9c5296b5db0690a2",
+            "doc_delta_decision": "docs_updated",
+            "if_gates_produced": [
+              "IF-0-RELEASESAFE-1",
+              "IF-0-RELEASESAFE-2"
+            ],
+            "run_id": "interactive-20260710-releasesafe",
+            "verification_status": "passed"
+          },
+          "transition": "completed"
+        }
+      ],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "RELEASESAFE",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v10.md",
+        "slug": "phase-plans-v10",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v10-RELEASESAFE",
+      "status": "completed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-10T10:22:29Z"
+    },
+    {
+      "acceptance_criteria_count": 4,
+      "created_at": "2026-09-11T13:26:53Z",
+      "file": "plans/phase-plan-v13-DATA.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260911T132653Z-data-plan.md",
+      "if_gates_produced": [
+        "IF-0-DATA-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2"
+      ],
+      "lifecycle": [
+        {
+          "at": "2026-09-11T13:28:29Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "base_commit": "443fca0",
+            "issue_inventory": [],
+            "mode": "manual"
+          },
+          "transition": "executing"
+        },
+        {
+          "at": "2026-09-11T18:58:19Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "dirty_worktree": "phase-owned metadata closeout only; commit before handoff",
+            "if_gates_produced": [
+              "IF-0-DATA-1"
+            ],
+            "issue_dispositions": [],
+            "issue_inventory": [],
+            "next_phase": "PILOT",
+            "receipt": "docs/validation/v13/DATA.json",
+            "reflection_ref": "/home/viperjuice/.codex/skills/codex-execute-phase/reflections/448c2cf6/codex-v13-audit-remediation/20260911T185535Z-data-accepted.md",
+            "source_commit": "668bf754d1728d07e113c8560acb6e5cf79a9b3f",
+            "source_tree": "20a2b6cde596914a0ad06a19fdd4e8fab49af5ef",
+            "verification_artifact_path": ".phase-loop/runs/v13-DATA-20260911-668bf75/verification.json",
+            "verification_artifact_sha256": "7adb5da2297fa2e812673bb143bdadf3bec920915f70b08d49ad9d910de0b650",
+            "verification_status": "passed"
+          },
+          "transition": "completed"
+        }
+      ],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "DATA",
+      "reflection_ref": "/home/viperjuice/.codex/skills/codex-plan-phase/reflections/448c2cf6/codex-v13-audit-remediation/20260911T132653Z-data-plan.md",
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v13.md",
+        "slug": "phase-plans-v13",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v13-DATA",
+      "status": "completed",
+      "task_summary": "Coherent retained storage, vector provenance and query reconciliation",
+      "type": "phase",
+      "updated_at": "2026-09-11T18:58:19Z"
+    },
+    {
+      "acceptance_criteria_count": 3,
+      "created_at": "2026-09-11T09:34:36.389431+00:00",
+      "file": "plans/phase-plan-v13-DIST.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/latest.md",
+      "if_gates_produced": [
+        "IF-0-DIST-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2"
+      ],
+      "lifecycle": [
+        {
+          "at": "2026-09-11T09:34:36Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "base_commit": "e73f9cf",
+            "issue_inventory": [],
+            "mode": "manual"
+          },
+          "transition": "executing"
+        },
+        {
+          "at": "2026-09-11T10:11:27Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "dirty_worktree_summary": "Only phase-owned closeout/control artifacts; authorized checkpoint commit follows.",
+            "doc_delta_decision": "docs_updated",
+            "if_gates_produced": [
+              "IF-0-DIST-1"
+            ],
+            "issue_dispositions": [],
+            "issue_inventory": [],
+            "reflection_status": "written",
+            "verification_artifact_path": ".phase-loop/runs/v13-DIST-20260911-3e99c40/verification.json",
+            "verification_status": "passed"
+          },
+          "transition": "completed"
+        }
+      ],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "DIST",
+      "reflection_ref": "/home/viperjuice/.codex/skills/codex-execute-phase/reflections/448c2cf6/codex-v13-audit-remediation/20260911T100545Z-dist-accepted.md",
+      "registration_note": "Manual DIST planning and execution began before ledger registration; actual prior progress retained in git diff and test evidence.",
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v13.md",
+        "slug": "phase-plans-v13",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v13-DIST",
+      "status": "completed",
+      "task_summary": "Repair installed distribution and verification fidelity",
+      "type": "phase",
+      "updated_at": "2026-09-11T10:11:27Z"
+    },
+    {
+      "acceptance_criteria_count": 3,
+      "artifact_state": "staged",
+      "created_at": "2026-09-11T05:33:57Z",
+      "execution_mode": "manual",
+      "file": "plans/phase-plan-v13-FREEZE.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260911T053357Z-2af03d.md",
+      "if_gates_produced": [
+        "IF-0-FREEZE-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2"
+      ],
+      "lifecycle": [
+        {
+          "at": "2026-09-11T05:35:08Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "execution_mode": "manual",
+            "run_id": "20260911T053357Z-2af03d"
+          },
+          "transition": "executing"
+        },
+        {
+          "at": "2026-09-11T05:35:08Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "blocker_class": "product_decision_missing",
+            "if_gates_produced": [],
+            "issue_dispositions": [],
+            "issue_inventory": [],
+            "missing_decisions": [
+              "local_inference_budget",
+              "signing_mechanism"
+            ],
+            "run_id": "20260911T053357Z-2af03d",
+            "terminal_status": "blocked",
+            "verification_status": "blocked"
+          },
+          "transition": "failed"
+        },
+        {
+          "at": "2026-09-11T09:06:59Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "owner_approval": "Approved, 2026-09-11",
+            "resume": true
+          },
+          "transition": "executing"
+        },
+        {
+          "at": "2026-09-11T09:06:59Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "if_gates_produced": [
+              "IF-0-FREEZE-1"
+            ],
+            "issue_dispositions": [],
+            "issue_inventory": [],
+            "verification_artifact_path": ".phase-loop/runs/v13-FREEZE-20260911/verification.json",
+            "verification_status": "passed",
+            "verification_summary": "13 passed; structure 0; acceptance 0; refresh 0"
+          },
+          "transition": "completed"
+        }
+      ],
+      "no_git_commit_created": false,
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "FREEZE",
+      "reflection_ref": null,
+      "resume_reason": "Owner Approved on 2026-09-11; original checks rerun; history retained.",
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v13.md",
+        "slug": "phase-plans-v13",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v13-FREEZE",
+      "status": "completed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-09-11T09:06:59Z"
+    },
+    {
+      "acceptance_criteria_count": 4,
+      "admin_ui_amendment": "Expose existing repository selectors and installed version in Swagger; retain all auth/readiness boundaries",
+      "created_at": "2026-09-11T19:01:31Z",
+      "file": "plans/phase-plan-v13-PILOT.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260911T190131Z-pilot-plan.md",
+      "if_gates_produced": [
+        "IF-0-PILOT-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1"
+      ],
+      "lifecycle": [
+        {
+          "at": "2026-09-11T19:03:59Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "allowance_used": 0,
+            "base_commit": "c1bfbad73af2382037a7ed442895e63e18398bd3",
+            "inference_requests": 0,
+            "issue_inventory": [],
+            "mode": "manual",
+            "upstream_receipt": "docs/validation/v13/DATA.json"
+          },
+          "transition": "executing"
+        },
+        {
+          "at": "2026-09-12T08:18:11Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "dirty_worktree_summary": "Only authorized PILOT docs, receipt and plan/control closeout outputs; source unchanged since verification.",
+            "if_gates_produced": [
+              "IF-0-PILOT-1"
+            ],
+            "input_units": 24267,
+            "issue_dispositions": [],
+            "issue_inventory": [],
+            "live_requests": 82,
+            "live_seconds": 44.579028844833374,
+            "next_phase": "PREP",
+            "phase_tests": 558,
+            "receipt": "docs/validation/v13/PILOT.json",
+            "reflection_ref": "/home/viperjuice/.codex/skills/codex-execute-phase/reflections/448c2cf6/codex-v13-audit-remediation/20260912T081556Z-pilot-accepted.md",
+            "source_commit": "366f6bca7765d545498f41b02014ae8ba105d2e2",
+            "verification_artifact": ".phase-loop/runs/v13-PILOT-366f6bca7765/acceptance-verification/verification.json",
+            "verification_status": "passed"
+          },
+          "transition": "completed"
+        }
+      ],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "PILOT",
+      "pilot_record_checkpoint": "Hash-valid placeholders reproduced false live-evidence acceptance; read-only ledger and raw-record reconciliation now pass 96 focused tests; fresh candidate proof required; actual allowance uninitialized",
+      "pilot_rehearsal_amendment": "Installed cc795c8 loopback and browser workflows passed; 3279 broad, 140 Git and 529 phase tests passed; baseline receipt rejected for immutable-audit formatting scope",
+      "readiness_amendment": "Measured installed warm symbol latency fails 100ms; repair and recheck before live admission",
+      "reflection_ref": "/home/viperjuice/.codex/skills/codex-plan-phase/reflections/448c2cf6/codex-v13-audit-remediation/20260911T190131Z-pilot-plan.md",
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v13.md",
+        "slug": "phase-plans-v13",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v13-PILOT",
+      "status": "completed",
+      "task_summary": "Installed PMCP acceptance with serial readiness/admin UI repairs",
+      "type": "phase",
+      "updated_at": "2026-09-12T08:18:11Z"
+    },
+    {
+      "acceptance_criteria_count": 3,
+      "created_at": "2026-09-12T08:31:28Z",
+      "file": "plans/phase-plan-v13-PREP.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-execute-phase/20260917T0603Z-manual-route.md",
+      "if_gates_produced": [],
+      "lanes": [
+        "SL-0",
+        "SL-1"
+      ],
+      "lifecycle": [
+        {
+          "at": "2026-09-12T08:32:17Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "execution_mode": "manual",
+            "issue_dispositions": [],
+            "issue_inventory": []
+          },
+          "transition": "executing"
+        },
+        {
+          "at": "2026-09-12T10:34:42Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "blocker_class": "product_decision_missing",
+            "blocker_summary": "Renewed bounded live inference and metadata signing approval required; final four-seat review pending",
+            "dirty_worktree_summary": "Only phase-owned checkpoint documentation and manifest control outputs",
+            "human_required": true,
+            "if_gates_produced": [],
+            "issue_dispositions": [],
+            "issue_inventory": [],
+            "local_verification_status": "passed",
+            "reflection_ref": "/home/viperjuice/.codex/skills/codex-execute-phase/reflections/448c2cf6/codex-v13-audit-remediation/20260912T0953Z-prep-repairs.md",
+            "run_id": "20260912T1033Z-prep-checkpoint",
+            "verification_path": ".phase-loop/runs/v13-PREP-f789fa183e36/local-verification/verification.json",
+            "verification_status": "blocked",
+            "verified_source": "f789fa183e36cd869aeda8c70462b6853cb997b3"
+          },
+          "transition": "failed"
+        }
+      ],
+      "manual_execution_checkpoint": {
+        "human_required": false,
+        "lifecycle_warning": "failed_to_executing_unsupported",
+        "pilot_consumed": false,
+        "plan_warning_disposition": "SL-0 freezes pre-effect operator contracts; SL-1 remains the terminal evidence reducer after independent code approval, bounded effects and four reconciliations.",
+        "prior_candidate": "df5a96937a88429b9dda5fe229c66453c2a90e4f",
+        "review_route": "owner_authorized_manual_pointer_reads",
+        "run_id": "20260917-fifth-panel-repairs",
+        "signing_consumed": false,
+        "status": "candidate_repairs_prepared"
+      },
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "PREP",
+      "reflection_ref": "/home/viperjuice/.codex/skills/codex-execute-phase/reflections/448c2cf6/codex-v13-audit-remediation/20260917T0603Z-manual-route.md",
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v13.md",
+        "slug": "phase-plans-v13",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v13-PREP",
+      "status": "failed",
+      "task_summary": "Fifth diagnostic repairs prepared; df5a969 not accepted. Artifact identity, file failure/retry, release rerun, readiness, graph/startup and owner-scoped retirement fixes under verification. Four-seat reviews pending; no operational effects.",
+      "type": "phase",
+      "updated_at": "2026-09-17T12:11:53.396186+00:00"
+    },
+    {
+      "acceptance_criteria_count": 4,
+      "created_at": "2026-09-11T11:48:04Z",
+      "file": "plans/phase-plan-v13-SAFETY.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260911T114804Z-safety-plan.md",
+      "if_gates_produced": [
+        "IF-0-SAFETY-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1"
+      ],
+      "lifecycle": [
+        {
+          "at": "2026-09-11T11:49:05Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "base_commit": "45e06cc3006cedb968c2c76f4421d08a1554ca9b",
+            "issue_inventory": [],
+            "mode": "manual"
+          },
+          "transition": "executing"
+        },
+        {
+          "at": "2026-09-11T13:26:01Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "dirty_worktree_summary": "Only accepted-source closeout outputs; candidate unchanged",
+            "if_gates_produced": [
+              "IF-0-SAFETY-1"
+            ],
+            "issue_dispositions": [],
+            "issue_inventory": [],
+            "reflection_ref": "/home/viperjuice/.codex/skills/codex-execute-phase/reflections/448c2cf6/codex-v13-audit-remediation/20260911T132243Z-safety-accepted.md",
+            "source_commit": "b99e754f8890cc631589e36b1beef151a98d195c",
+            "verification_artifact_path": ".phase-loop/runs/v13-SAFETY-20260911-b99e754/verification.json",
+            "verification_status": "passed"
+          },
+          "transition": "completed"
+        }
+      ],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "SAFETY",
+      "reflection_ref": "/home/viperjuice/.codex/skills/codex-plan-phase/reflections/448c2cf6/codex-v13-audit-remediation/20260911T114804Z-safety-plan.md",
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v13.md",
+        "slug": "phase-plans-v13",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v13-SAFETY",
+      "status": "completed",
+      "task_summary": "Trust and process lifecycle under manual v13 execution",
+      "type": "phase",
+      "updated_at": "2026-09-11T13:26:01Z"
+    },
+    {
+      "acceptance_criteria_count": 6,
+      "created_at": "2026-09-17T08:38:37.885146+00:00",
+      "execution_started": false,
+      "expected_source_inputs_required": true,
+      "file": "plans/phase-plan-v13-SHIP.md",
+      "handoff_ref": null,
+      "if_gates_produced": [],
+      "lanes": [
+        "SL-0"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "SHIP",
+      "prepared_before_prep_freeze": true,
+      "prerequisite_accepted": false,
+      "publication_dispatch_count": 0,
+      "reflection_ref": null,
+      "remote_one_shot_claim": "refs/tags/release-claims/v1.4.1",
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v13.md",
+        "slug": "phase-plans-v13",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v13-SHIP",
+      "status": "committed",
+      "task_summary": "Prepared before final PREP freeze; exact accepted source/tree inputs, create-only release claim and supplied registry artifact checks. Gated by external accepted IF-0-PREP-1; no effects.",
+      "type": "phase",
+      "updated_at": "2026-09-17T10:11:03.319420+00:00"
+    },
+    {
+      "acceptance_criteria_count": 3,
+      "created_at": "2026-09-11T10:20:30.214608+00:00",
+      "file": "plans/phase-plan-v13-STATE.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/latest.md",
+      "if_gates_produced": [
+        "IF-0-STATE-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2"
+      ],
+      "lifecycle": [
+        {
+          "at": "2026-09-11T10:20:30Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "base_commit": "5d1a41f",
+            "issue_inventory": [],
+            "mode": "manual"
+          },
+          "transition": "executing"
+        },
+        {
+          "at": "2026-09-11T11:45:43Z",
+          "by": "codex-execute-phase",
+          "metadata": {
+            "dirty_worktree_summary": "Only phase-owned receipt/contract/status and control closeout artifacts; authorized checkpoint commit follows.",
+            "doc_delta_decision": "docs_updated",
+            "if_gates_produced": [
+              "IF-0-STATE-1"
+            ],
+            "issue_dispositions": [],
+            "issue_inventory": [],
+            "reflection_status": "written",
+            "verification_artifact_path": ".phase-loop/runs/v13-STATE-20260911-645421f/verification.json",
+            "verification_status": "passed"
+          },
+          "transition": "completed"
+        }
+      ],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "STATE",
+      "reflection_ref": "/home/viperjuice/.codex/skills/codex-execute-phase/reflections/448c2cf6/codex-v13-audit-remediation/20260911T114315Z-state-accepted.md",
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v13.md",
+        "slug": "phase-plans-v13",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v13-STATE",
+      "status": "completed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-09-11T11:45:43Z"
+    },
+    {
+      "acceptance_criteria_count": 6,
+      "created_at": "2026-07-06T02:11:25Z",
+      "file": "plans/phase-plan-v9-COVERAGE.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260706T021125Z-coverage-plan.md",
+      "if_gates_produced": [
+        "IF-0-COVERAGE-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2",
+        "SL-3",
+        "SL-4",
+        "SL-5"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "COVERAGE",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v9.md",
+        "slug": "phase-plans-v9",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v9-COVERAGE",
+      "status": "committed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-06T02:11:25Z"
+    },
+    {
+      "acceptance_criteria_count": 7,
+      "created_at": "2026-07-06T03:20:08Z",
+      "file": "plans/phase-plan-v9-FRICTION.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260706T032008Z-friction-plan.md",
+      "if_gates_produced": [
+        "IF-0-FRICTION-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2",
+        "SL-3",
+        "SL-4",
+        "SL-5"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "FRICTION",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v9.md",
+        "slug": "phase-plans-v9",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v9-FRICTION",
+      "status": "committed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-06T03:20:08Z"
+    },
+    {
+      "acceptance_criteria_count": null,
+      "created_at": "2026-07-06T03:47:08Z",
+      "file": "plans/phase-plan-v9-HISTORY.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260706T034708Z-history-plan.md",
+      "if_gates_produced": [
+        "IF-0-HISTORY-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2",
+        "SL-3",
+        "SL-4",
+        "SL-5"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "HISTORY",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v9.md",
+        "slug": "phase-plans-v9",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v9-HISTORY",
+      "status": "committed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-06T03:47:08Z"
+    },
+    {
+      "acceptance_criteria_count": null,
+      "created_at": "2026-07-06T01:39:53Z",
+      "file": "plans/phase-plan-v9-LOCALCI.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260706T013953Z-localci-plan.md",
+      "if_gates_produced": [
+        "IF-0-LOCALCI-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2",
+        "SL-3"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "LOCALCI",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v9.md",
+        "slug": "phase-plans-v9",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v9-LOCALCI",
+      "status": "committed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-06T01:39:53Z"
+    },
+    {
+      "acceptance_criteria_count": 6,
+      "created_at": "2026-07-06T02:45:36Z",
+      "file": "plans/phase-plan-v9-PROCENV.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260706T024536Z-procenv-plan.md",
+      "if_gates_produced": [
+        "IF-0-PROCENV-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2",
+        "SL-3",
+        "SL-4"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "PROCENV",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v9.md",
+        "slug": "phase-plans-v9",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v9-PROCENV",
+      "status": "committed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-06T02:45:36Z"
+    },
+    {
+      "acceptance_criteria_count": null,
+      "created_at": "2026-07-06T00:43:56Z",
+      "file": "plans/phase-plan-v9-PUBNAME.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260706T004356Z-pubname-plan.md",
+      "if_gates_produced": [
+        "IF-0-PUBNAME-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2",
+        "SL-3"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "PUBNAME",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v9.md",
+        "slug": "phase-plans-v9",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v9-PUBNAME",
+      "status": "committed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-06T00:43:56Z"
+    },
+    {
+      "acceptance_criteria_count": 9,
+      "created_at": "2026-07-06T04:20:27Z",
+      "file": "plans/phase-plan-v9-PYCLIENT.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260706T042027Z-pyclient-plan.md",
+      "if_gates_produced": [
+        "IF-0-PYCLIENT-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2",
+        "SL-3",
+        "SL-4"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "PYCLIENT",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v9.md",
+        "slug": "phase-plans-v9",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v9-PYCLIENT",
+      "status": "committed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-06T04:20:27Z"
+    },
+    {
+      "acceptance_criteria_count": null,
+      "created_at": "2026-07-06T01:09:02Z",
+      "file": "plans/phase-plan-v9-REPOCLEAN.md",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-phase/20260706T010902Z-repoclean-plan.md",
+      "if_gates_produced": [
+        "IF-0-REPOCLEAN-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2",
+        "SL-3"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "REPOCLEAN",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v9.md",
+        "slug": "phase-plans-v9",
+        "status": "committed",
+        "type": "roadmap"
+      },
+      "slug": "phase-plan-v9-REPOCLEAN",
+      "status": "committed",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-06T01:09:02Z"
+    },
+    {
+      "acceptance_criteria_count": null,
+      "created_at": "2026-07-10T07:57:14Z",
+      "file": "plans/phase-plan-v10-PLUGLIFE.md",
+      "handoff_ref": null,
+      "if_gates_produced": [
+        "IF-0-PLUGLIFE-1",
+        "IF-0-PLUGLIFE-2"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "PLUGLIFE",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v10.md",
+        "slug": "phase-plans-v10",
+        "status": "imported",
+        "type": "phase"
+      },
+      "slug": "v10-PLUGLIFE",
+      "status": "imported",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-10T07:57:14Z"
+    },
+    {
+      "acceptance_criteria_count": null,
+      "created_at": "2026-07-10T08:13:26Z",
+      "file": "plans/phase-plan-v10-QUALITY.md",
+      "handoff_ref": null,
+      "if_gates_produced": [
+        "IF-0-QUALITY-1",
+        "IF-0-QUALITY-2",
+        "IF-0-AUTHBOUND-1",
+        "IF-0-REPOSEL-1",
+        "IF-0-READYREC-1",
+        "IF-0-SUMCONTRACT-1",
+        "IF-0-PLUGLIFE-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2",
+        "SL-3",
+        "SL-4"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "QUALITY",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v10.md",
+        "slug": "phase-plans-v10",
+        "status": "imported",
+        "type": "phase"
+      },
+      "slug": "v10-QUALITY",
+      "status": "imported",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-10T08:13:26Z"
+    },
+    {
+      "acceptance_criteria_count": null,
+      "created_at": "2026-07-10T06:41:40Z",
+      "file": "plans/phase-plan-v10-READYREC.md",
+      "handoff_ref": null,
+      "if_gates_produced": [
+        "IF-0-READYREC-1",
+        "IF-0-READYREC-2",
+        "IF-0-READYREC-3",
+        "IF-0-REPOSEL-1",
+        "IF-0-REPOSEL-2"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1",
+        "SL-2"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "READYREC",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v10.md",
+        "slug": "phase-plans-v10",
+        "status": "imported",
+        "type": "phase"
+      },
+      "slug": "v10-READYREC",
+      "status": "imported",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-10T06:41:40Z"
+    },
+    {
+      "acceptance_criteria_count": null,
+      "created_at": "2026-07-10T06:25:08Z",
+      "file": "plans/phase-plan-v10-REPOSEL.md",
+      "handoff_ref": null,
+      "if_gates_produced": [
+        "IF-0-REPOSEL-1",
+        "IF-0-REPOSEL-2"
+      ],
+      "lanes": [
+        "SL-1",
+        "SL-2"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "REPOSEL",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v10.md",
+        "slug": "phase-plans-v10",
+        "status": "imported",
+        "type": "phase"
+      },
+      "slug": "v10-REPOSEL",
+      "status": "imported",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-10T06:25:08Z"
+    },
+    {
+      "acceptance_criteria_count": null,
+      "created_at": "2026-07-10T07:17:21Z",
+      "file": "plans/phase-plan-v10-SUMCONTRACT.md",
+      "handoff_ref": null,
+      "if_gates_produced": [
+        "IF-0-SUMCONTRACT-1"
+      ],
+      "lanes": [
+        "SL-0",
+        "SL-1"
+      ],
+      "lifecycle": [],
+      "owner_skill": "codex-plan-phase",
+      "phase_alias": "SUMCONTRACT",
+      "reflection_ref": null,
+      "roadmap_ref": {
+        "file": "specs/phase-plans-v10.md",
+        "slug": "phase-plans-v10",
+        "status": "imported",
+        "type": "phase"
+      },
+      "slug": "v10-SUMCONTRACT",
+      "status": "imported",
+      "task_summary": null,
+      "type": "phase",
+      "updated_at": "2026-07-10T07:17:21Z"
+    },
+    {
+      "acceptance_criteria_count": 8,
+      "created_at": "2026-10-15T00:58:30Z",
+      "cristina_review_ref": ".dev-skills/reviews/code-index-symbol-correctness/cristina-final-review-20261017.md",
+      "file": "plans/detailed-code-index-symbol-correctness-20261015-0058.md",
+      "final_plan_sha256": "fb7c3ff472da747bdc43e3e584b941226f8ea353e0ecfbe9687f4a54fbd87d50",
+      "handoff_ref": ".dev-skills/handoffs/codex-plan-detailed/20261017T060322Z-cristina-review-closeout.md",
+      "if_gates_produced": [],
+      "lanes": [],
+      "lifecycle": [
+        {
+          "at": "2026-10-15T00:58:30Z",
+          "by": "codex-plan-detailed",
+          "metadata": {
+            "git_commit_created": false,
+            "planning_only": true
+          },
+          "transition": "committed"
+        },
+        {
+          "at": "2026-10-17T06:32:05Z",
+          "by": "codex-execute-detailed",
+          "metadata": {
+            "plan": "plans/detailed-code-index-symbol-correctness-20261015-0058.md",
+            "run_id": "20261017-symbol-correctness"
+          },
+          "transition": "executing"
+        },
+        {
+          "at": "2026-10-17T21:34:39Z",
+          "by": "codex-execute-detailed",
+          "metadata": {
+            "acceptance_unmet": [
+              "AC7"
+            ],
+            "blocker": "19 pre-existing formatting failures and 49 pre-existing mypy-ratchet violations",
+            "diagnostic": "verification failed",
+            "dirty_path_classification": "9 plan-owned implementation/test/doc files plus plan and manifest; no unrelated changes",
+            "doc_delta_decision": "docs_updated",
+            "execution_plan_sha256": "80b6116fd67e840a8ec5d8dd053c3cb652aabfe0901d69136c6d0710ed5e6f19",
+            "handoff_ref": ".dev-skills/handoffs/codex-execute-detailed/20261017-symbol-correctness.md",
+            "implementation_diff_sha256": "ae0b8bd40868a9673d303a0d078cf416d3442944f749a909a906147d60ed7df2",
+            "reflection_ref": "/home/viperjuice/.codex/skills/codex-execute-detailed/reflections/c9da471c9a75/fix-symbol-correctness-20261017/20261017-symbol-correctness.md",
+            "verification_artifact_path": ".dev-skills/verification/symbol-correctness-closeout-20261017/verification.json",
+            "verification_status": "failed"
+          },
+          "transition": "failed"
+        }
+      ],
+      "live_deployment_in_scope": false,
+      "manual_review_closeout": ".dev-skills/reviews/code-index-symbol-correctness/manual-review-closeout.md",
+      "manual_review_status": "cristina_conditional_agreement_correction_applied",
+      "owner_skill": "codex-plan-detailed",
+      "phase_alias": null,
+      "pmcp_issue": "https://github.com/Consiliency/pmcp/issues/401",
+      "reflection_ref": "/home/viperjuice/.codex/skills/codex-plan-detailed/reflections/996e503e6a43/plan-dev0-symbol-lookup-fixes/20261017T060322Z-cristina-review-closeout.md",
+      "reviewed_plan_sha256": "853cb951179f417f89cad00b19b4a1eb826ba8b725a84ef8876640f2539253b1",
+      "roadmap_ref": null,
+      "slug": "detailed-code-index-symbol-correctness-20261015-0058",
+      "status": "failed",
+      "supersedes_execution_scope_of": "detailed-dev0-symbol-lookup-fixes-20261014-1523",
+      "task_summary": "One Code-Index-MCP PR for decorated Python extraction and exact/source definition selection; PMCP and live rollout excluded",
+      "type": "detailed",
+      "updated_at": "2026-10-17T21:34:39Z"
+    }
+  ],
+  "schema_version": 1
+}

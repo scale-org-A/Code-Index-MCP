@@ -1,0 +1,102 @@
+@startuml api_gateway_actual
+!define COMPONENT_INTERFACE <<Component Interface>>
+!define INTERNAL <<Internal>>
+!define ASYNC <<async>>
+!define NOT_IMPLEMENTED <<Not Implemented>>
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title API Gateway - Code Level (Actual Implementation)
+
+package "mcp_server.gateway" <<Component>> {
+    
+    ' ========================================
+    ' ACTUAL Implementation
+    ' ========================================
+    
+    class "FastAPI Application" <<Application>> {
+        +app: FastAPI
+        +dispatcher: Dispatcher (global)
+        +sqlite_store: SQLiteStore (global)
+        +file_watcher: FileWatcher (global)
+        --
+        +ASYNC startup_event(): void
+        +ASYNC shutdown_event(): void
+    }
+    
+    ' HTTP Endpoints (Functions, not classes)
+    note "HTTP Endpoints (Functions)" as N1 #LightYellow {
+        @app.get("/symbol")
+        +ASYNC lookup_symbol(name: str): Dict
+        
+        @app.get("/search")
+        +ASYNC search_code(query: str, semantic: bool, limit: int): List[Dict]
+        
+        @app.get("/status")
+        +ASYNC get_status(): Dict
+        
+        @app.get("/plugins")
+        +ASYNC get_plugins(): Dict
+        
+        @app.post("/reindex")
+        +ASYNC reindex_files(): Dict
+    }
+    
+    ' ========================================
+    ' What's Actually Implemented
+    ' ========================================
+    
+    note right of "FastAPI Application" #LightGreen
+        IMPLEMENTED:
+        - Basic FastAPI setup
+        - 5 HTTP endpoints
+        - Global state management
+        - Startup/shutdown events
+        - Basic error responses
+    end note
+    
+    ' ========================================
+    ' What's Missing
+    ' ========================================
+    
+    note bottom of N1 #FF6B6B
+        NOT IMPLEMENTED:
+        - No authentication (IAuthenticator)
+        - No authorization (IAuthorizer) 
+        - No request validation (IRequestValidator)
+        - No input sanitization (ISanitizer)
+        - No rate limiting
+        - No CORS handling
+        - No health checks (IHealthCheck)
+        - No structured error handling
+        - No request/response models
+        - No middleware pipeline
+        - No logging middleware
+        - No metrics collection
+    end note
+    
+    ' ========================================
+    ' Actual Dependencies
+    ' ========================================
+    
+    "FastAPI Application" --> "Dispatcher" : uses global instance
+    "FastAPI Application" --> "SQLiteStore" : uses global instance
+    "FastAPI Application" --> "FileWatcher" : controls lifecycle
+    
+    N1 .down.> "FastAPI Application" : defined in
+    N1 --> "Dispatcher" : calls methods
+    N1 --> "SQLiteStore" : queries
+    N1 --> "FileWatcher" : triggers reindex
+}
+
+' ========================================
+' Implementation Status Legend
+' ========================================
+
+legend right
+    |<#90EE90>| Implemented |
+    |<#FFD700>| Partially Implemented |
+    |<#FFA500>| Stub Only |
+    |<#FF6B6B>| Not Implemented |
+endlegend
+
+@enduml

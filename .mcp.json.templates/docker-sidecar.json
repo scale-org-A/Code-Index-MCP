@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "code-index-sidecar": {
+      "command": "docker",
+      "args": [
+        "exec", 
+        "-i", 
+        "mcp-sidecar",
+        "mcp-index",
+        "stdio"
+      ],
+      "env": {
+        "MCP_WORKSPACE_ROOT": "/workspace",
+        "VOYAGE_API_KEY": "${VOYAGE_API_KEY:-}",
+        "MCP_LOG_LEVEL": "${MCP_LOG_LEVEL:-INFO}"
+      }
+    }
+  }
+}

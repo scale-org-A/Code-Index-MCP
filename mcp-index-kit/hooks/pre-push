@@ -1,0 +1,70 @@
+#!/bin/bash
+# MCP Index Pre-Push Hook
+# Automatically uploads index artifacts before pushing to remote
+
+set -e
+
+# Colors for output
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+NC='\033[0m'
+
+# Check if index management is enabled
+if [ -f ".mcp-index.json" ]; then
+    # jq's // also replaces false, so false is tested first.
+    ENABLED=$(jq -r 'if .enabled == false then false else .enabled // true end' .mcp-index.json 2>/dev/null || echo "true")
+    AUTO_UPLOAD=$(jq -r 'if .auto_upload == false or .artifact_sync.auto_upload == false then false else .artifact_sync.auto_upload // true end' .mcp-index.json 2>/dev/null || echo "true")
+    
+    if [ "$ENABLED" = "false" ]; then
+        echo "MCP Index: skipped, disabled by \"enabled\": false in .mcp-index.json"
+        exit 0
+    fi
+    if [ "$ENABLED" != "true" ] || [ "$AUTO_UPLOAD" != "true" ]; then
+        exit 0
+    fi
+else
+    # No config file, skip hook
+    exit 0
+fi
+
+echo -e "${YELLOW}🔍 MCP Index: Checking index status...${NC}"
+
+# Get current commit
+COMMIT=$(git rev-parse HEAD)
+REPO_ID=$(mcp-index repo-id "$PWD" 2>/dev/null || echo "")
+
+# Check if index is up to date with current commit
+NEEDS_UPDATE=false
+if command -v mcp-index &> /dev/null; then
+    if mcp-index needs-update --repo-id "$REPO_ID" 2>/dev/null; then
+        NEEDS_UPDATE=true
+    fi
+fi
+
+# Upload artifact if index is not already current for this commit
+echo -e "${GREEN}📤 MCP Index: Uploading artifact for commit ${COMMIT:0:7}...${NC}"
+
+# Resolve CLI: prefer venv-local binary, fall back to PATH
+MCP_CLI=""
+if [ -f ".venv/bin/mcp-index" ]; then
+    MCP_CLI=".venv/bin/mcp-index"
+elif command -v mcp-index &> /dev/null; then
+    MCP_CLI="mcp-index"
+fi
+
+if [ -n "$MCP_CLI" ]; then
+    $MCP_CLI artifact push --skip-if-current 2>&1 | while read line; do
+        echo -e "${GREEN}   $line${NC}"
+    done || {
+        echo -e "${YELLOW}⚠️  MCP Index: Upload failed, but continuing with push${NC}"
+        echo -e "${YELLOW}   You can manually upload later with: mcp-index artifact push${NC}"
+    }
+else
+    echo -e "${YELLOW}⚠️  MCP Index: mcp-index CLI not found, skipping upload${NC}"
+fi
+
+echo -e "${GREEN}✓ MCP Index: Ready to push${NC}"
+
+# Always allow the push to continue
+exit 0

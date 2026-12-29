@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "generated_at": "2026-04-20",
+  "docs": [
+    {
+      "path": "README.md",
+      "description": "Project overview, quick-start, and feature summary",
+      "touched_by_phases": []
+    },
+    {
+      "path": "CHANGELOG.md",
+      "description": "Per-phase release notes",
+      "touched_by_phases": [
+        "P14",
+        "P18",
+        "P19"
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "description": "Agent configuration, search strategy, multi-repo operation notes",
+      "touched_by_phases": [
+        "P14"
+      ]
+    },
+    {
+      "path": "docs/configuration/ENVIRONMENT-VARIABLES.md",
+      "description": "All supported environment variables with types, defaults, and examples",
+      "touched_by_phases": [
+        "P14",
+        "P18"
+      ]
+    },
+    {
+      "path": "docs/operations/gateway-startup-checklist.md",
+      "description": "Operator deployment validation checklist and startup procedures",
+      "touched_by_phases": [
+        "P18"
+      ]
+    },
+    {
+      "path": "docs/operations/artifact-retention.md",
+      "description": "Artifact retention janitor CLI guide with examples and troubleshooting",
+      "touched_by_phases": [
+        "P18"
+      ]
+    },
+    {
+      "path": "docs/operations/deployment-runbook.md",
+      "description": "GA deployment runbook for v1.2.0 — step-by-step operator procedures, rollback, and observability checks",
+      "touched_by_phases": [
+        "p20"
+      ]
+    },
+    {
+      "path": "docs/operations/observability-verification.md",
+      "description": "Post-deployment observability verification checklist — metrics, traces, and alert validation",
+      "touched_by_phases": [
+        "p20"
+      ]
+    },
+    {
+      "path": "docs/operations/p18-upgrade.md",
+      "description": "Operator migration guide for upgrading through P12-P18 to v1.2.0-rc1 (breaking changes, preflight, rollback)",
+      "touched_by_phases": [
+        "P19",
+        "p20"
+      ]
+    },
+    {
+      "path": "docs/architecture/P2B-known-limits.md",
+      "description": "Deferred per-repo global state items and resolution plan",
+      "touched_by_phases": []
+    },
+    {
+      "path": "docs/security/sandbox.md",
+      "description": "Plugin sandbox architecture, threat model, and P18 default-on migration",
+      "touched_by_phases": [
+        "P15",
+        "P18",
+        "P19",
+        "p20"
+      ]
+    },
+    {
+      "path": "specs/phase-plans-v1.md",
+      "description": "Phase-by-phase implementation roadmap with exit criteria and IF contracts",
+      "touched_by_phases": [
+        "P14",
+        "P18",
+        "P19",
+        "p20"
+      ]
+    }
+  ]
+}

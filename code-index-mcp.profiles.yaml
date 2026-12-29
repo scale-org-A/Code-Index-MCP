@@ -1,0 +1,103 @@
+# Two-profile setup: commercial Voyage + open Qwen
+
+profiles:
+  commercial_high:
+    profile_id: commercial_high
+    kind: semantic
+    provider: voyage
+    enabled: true
+
+    model:
+      name: voyage-code-3
+      input_type_for_index: document
+      input_type_for_query: query
+      output_dimension: 2048
+      output_dtype: float
+      truncation: true
+
+    vector_store:
+      type: qdrant
+      collection: "code_index__commercial_high__v1"
+      vector_size: 2048
+      distance: dot
+      hnsw:
+        m: 32
+        ef_construct: 256
+      query:
+        hnsw_ef: 128
+        top_k: 50
+
+    normalization:
+      l2_normalize_vectors: false
+
+    metadata:
+      chunk_schema_version: 1
+      embed_schema_version: 1
+
+    auth:
+      api_key_env: VOYAGE_API_KEY
+
+    summarization:
+      enabled: true
+      mode: lazy
+      provider: openai_compatible
+      model_name: gpt-5.4-nano
+      base_url: "https://api.openai.com/v1"
+      api_key_env: OPENAI_API_KEY
+      prompt_template: "Describe this code chunk's inputs, outputs, and purpose in 2 concise sentences. Do not output code."
+
+  oss_high:
+    profile_id: oss_high
+    kind: semantic
+    provider: openai_compatible
+    enabled: true
+
+    model:
+      name: Qwen/Qwen3-Embedding-8B
+      max_model_len: 8192
+      output_dimension: 4096
+
+    serving:
+      default_backend: vllm
+      vllm:
+        base_url: "${SEMANTIC_EMBEDDING_BASE_URL:http://ai:8001/v1}"
+        embeddings_path: "/v1/embeddings"
+        model_id: "Qwen/Qwen3-Embedding-8B"
+        tensor_parallel_size: 1
+      ollama:
+        base_url: "http://127.0.0.1:11434"
+        embed_path: "/api/embed"
+        model_id: "qwen3-embedding:8b"
+
+    vector_store:
+      type: qdrant
+      collection: "code_index__oss_high__v1"
+      vector_size: 4096
+      distance: dot
+      hnsw:
+        m: 32
+        ef_construct: 256
+      query:
+        hnsw_ef: 128
+        top_k: 50
+
+    normalization:
+      l2_normalize_vectors: true
+
+    metadata:
+      chunk_schema_version: 1
+      embed_schema_version: 1
+
+    auth:
+      api_key_env: OPENAI_API_KEY
+
+    summarization:
+      enabled: true
+      mode: lazy
+      # A summary call may run for 3 x timeout_s (180 seconds).
+      timeout_s: 60
+      provider: openai_compatible
+      model_name: "${SEMANTIC_ENRICHMENT_MODEL:chat}"
+      base_url: "${SEMANTIC_ENRICHMENT_BASE_URL:http://ai:8002/v1}"
+      api_key_env: OPENAI_API_KEY
+      prompt_template: "Describe this code chunk's inputs, outputs, and purpose in 2 concise sentences. Do not output code."

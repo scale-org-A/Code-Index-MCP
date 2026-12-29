@@ -1,0 +1,102 @@
+# Dockerfile.minimal - Zero Configuration MCP Server
+# Features: Full code indexing, BM25 search, no external dependencies
+FROM python:3.14-slim as builder
+
+# Install build dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    curl \
+    libcurl4-openssl-dev \
+    libffi-dev \
+    libssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set working directory
+WORKDIR /build
+
+# Copy dependency metadata for minimal configuration
+COPY pyproject.toml uv.lock README.md ./
+
+# Install locked project dependencies
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel uv && \
+    uv sync --locked --no-install-project
+
+# Prefetch every registry grammar (tree-sitter-language-pack 1.20 downloads on
+# first use) and export the parser libraries to a shared read-only directory, so
+# containers never download at runtime (Consiliency/Code-Index-MCP#115).
+COPY mcp_server/ ./mcp_server/
+RUN .venv/bin/python -m mcp_server.cli.grammar_commands prefetch --cache-dir /tmp/ts-grammar-cache \
+        --export-libs /opt/tree-sitter-language-pack/libs && \
+    rm -rf /tmp/ts-grammar-cache
+
+# Final stage - minimal runtime
+FROM python:3.14-slim
+
+# Install runtime dependencies only
+RUN apt-get update && apt-get install -y \
+    git \
+    sqlite3 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user
+RUN useradd -m -s /bin/bash -u 1000 mcp
+
+# Set working directory
+WORKDIR /app
+
+# Copy from builder (virtualenv and the shared, read-only parser libraries)
+COPY --from=builder /build/.venv /app/.venv
+COPY --from=builder /opt/tree-sitter-language-pack /opt/tree-sitter-language-pack
+ENV TREE_SITTER_LANGUAGE_PACK_LIBS_DIR=/opt/tree-sitter-language-pack/libs
+
+# Copy application code
+COPY --chown=mcp:mcp mcp_server/ ./mcp_server/
+COPY --chown=mcp:mcp pyproject.toml uv.lock README.md ./
+COPY --chown=mcp:mcp scripts/cli/mcp_server_cli.py ./
+COPY --chown=mcp:mcp scripts/cli/mcp_cli.py ./scripts/cli/
+COPY --chown=mcp:mcp mcp-index-kit/ ./mcp-index-kit/
+
+# Create necessary directories
+RUN mkdir -p /app/data /app/logs /app/.mcp-index /workspace && \
+    chown -R mcp:mcp /app /workspace
+
+# Set environment variables for minimal configuration
+ENV PATH=/app/.venv/bin:$PATH \
+    PYTHONPATH=/app \
+    MCP_WORKSPACE_ROOT=/workspace \
+    DATABASE_URL=sqlite:////app/data/code_index.db \
+    # Disable features that require external services
+    SEMANTIC_SEARCH_ENABLED=false \
+    REDIS_URL="" \
+    CACHE_BACKEND=memory \
+    # Disable GitHub artifact sync by default (privacy-first)
+    MCP_ARTIFACT_SYNC=false \
+    AUTO_UPLOAD=false \
+    AUTO_DOWNLOAD=false \
+    # Performance settings
+    INDEXING_MAX_WORKERS=4 \
+    INDEXING_BATCH_SIZE=20 \
+    # Logging
+    LOG_LEVEL=INFO \
+    MCP_LOG_FILE=/app/logs/mcp.log
+
+# Create volume mount points
+VOLUME ["/workspace", "/app/data", "/app/.mcp-index"]
+
+# Switch to non-root user
+USER mcp
+
+# Health check for MCP server
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD python -c "import sys; sys.path.append('/app'); from mcp_server.core.logging import setup_logging; setup_logging(); print('OK')" || exit 1
+
+# Default entrypoint for MCP stdio protocol
+ENTRYPOINT ["python", "/app/mcp_server_cli.py"]
+
+# Label for version tracking
+LABEL org.opencontainers.image.title="MCP Index Server - Minimal" \
+      org.opencontainers.image.description="Zero-configuration code indexing with BM25 search" \
+      org.opencontainers.image.version="minimal" \
+      org.opencontainers.image.source="https://github.com/Consiliency/Code-Index-MCP" \
+      org.opencontainers.image.documentation="https://github.com/Consiliency/Code-Index-MCP/blob/main/docs/DOCKER_GUIDE.md"

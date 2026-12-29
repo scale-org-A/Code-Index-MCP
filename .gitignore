@@ -1,0 +1,236 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage*
+coverage.xml
+coverage.json
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.ruff_cache/
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+.devcontainer/.venv
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+
+# Index artifacts (tracked selectively)
+# code_index.db is too large for Git - use scripts/download_index.sh
+!data/indexes/vector_index.qdrant/
+!.index_metadata.json
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Architecture build outputs
+architecture/out/
+
+# Node.js (for any JS tooling)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Repo-clean generated outputs
+/.metadata/
+/INDEXING_STATUS.json
+/artifact-metadata.json
+/complete_indexing_results.json
+/full_indexing_log.txt
+/indexing_progress_summary.json
+/mcp_direct_test_results.json
+/mcp_indexing_status.json
+/mcp_indexing_summary.json
+/mcp_path_fix_test_results.json
+/mcp_search_code_test_results.json
+/mcp_validation_results.json
+/mcp_verification_results.json
+/missing_repos_to_index.json
+/multi_repo_search_test_results.json
+/proper_repo_mapping.json
+/real_quick_results.json
+/repo_db_mapping.json
+/semantic_indexing_progress.json
+/test_queries.json
+/test_queries_small.json
+/*_REPORT.md
+/*_SUMMARY.md
+/*_STATUS.md
+/*_ANALYSIS.md
+/analysis_archive/
+/comprehensive_real_results/
+/comprehensive_semantic_results/
+/fast_test_results/
+/final_optimized_report_final_report_1750958096/
+/mcp_test_results/
+/performance_reports/
+/quick_test_results/
+/real_cost_analysis/
+/real_edit_analysis/
+/real_session_analysis/
+/reports/
+/sample_transcripts/
+/strategic_recommendations/
+/test_indexes/
+/test_results/
+/.phase-loop/
+/.codex/phase-loop/
+
+# =============================================================================
+# AI AGENT GUIDANCE AND DEVELOPER TOOLS - SHARED WITH TEAM
+# =============================================================================
+# These files help other developers understand and work with the project:
+#
+# CLAUDE.md                    - AI agent navigation stub
+# AGENTS.md                    - Primary AI agent configuration
+# .claude/commands/            - Custom Claude Code commands
+# .claude.json                 - Claude Desktop integration example
+# .mcp.json.example            - MCP server config template (safe to share)
+#
+# DO NOT add these to .gitignore - they are valuable for team collaboration
+# NOTE: .mcp.json itself IS gitignored: it holds your own paths and maybe API keys
+
+# =============================================================================
+# LOCAL AI SETTINGS - USER-SPECIFIC (DO IGNORE)
+# =============================================================================
+.claude/settings.local.json
+.claude/user-*.json
+.mcp.local.json
+.mcp.json
+# The setup scripts copy the previous .mcp.json here
+.mcp.json.backup
+.mcp.json.backup.*
+!.mcp.json.example
+
+# Personal IDE configuration (user-specific - DO IGNORE)
+.cursor/
+.vscode/settings.json
+.idea/workspace.xml
+
+# Local development databases and data (DO IGNORE)
+# Note: Main index artifacts are tracked above
+test_*.db
+cache_*.db
+*.tmp.db
+*.backup.db
+
+# Local environment files with secrets (DO IGNORE)
+.env
+.env.local
+.env.development.local
+.env.production.local
+
+# =============================================================================
+# TEMPLATE/EXAMPLE FILES - SHARED WITH TEAM  
+# =============================================================================
+# Keep these files so other developers have configuration examples:
+!.env.example
+!.env.*.example
+!.env.*.template
+!docker-compose.*.example
+!config.*.template
+
+# Local test data and results (DO IGNORE)
+test_workspace/
+tests/results/
+tests/coverage/
+rapid_test_report.json
+
+# Local data directories (DO IGNORE)
+data/
+backup/
+/cache/
+
+# Test repositories (git submodules)
+tests/fixtures/repos/
+
+# MCP Index (tracked for fast setup)
+.mcp-index/code_index.db
+.mcp-index/.index_metadata.json
+
+# Local index storage (DO NOT COMMIT)
+.indexes/
+code_index.db
+.index_metadata.json
+vector_index.qdrant/
+qdrant_storage/
+
+test_repos/
+temp_cookbook/
+testing-env/
+private-alpha-evidence/
+
+# 1Password op run env-file for MCP server (references only, but machine-local)
+.mcp.env
+index-archive.tar.gz
+.metadata/coverage.xml
+
+# execute-phase artifacts
+.worktrees/
+.claude/worktrees/
+.claude/execute-phase-state.json
+/.dev-skills/
+
+# BAML recordings can contain source code
+.baml/
